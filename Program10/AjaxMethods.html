@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AJAX Methods</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+      function loadText() {
+        var x = new XMLHttpRequest();
+        x.open("GET", "data.txt", true);
+        x.onload = function () {
+          document.getElementById("text1").innerHTML = x.responseText;
+        };
+        x.send();
+      }
+
+      function loadTextJQuery() {
+        $.ajax({
+          url: "data.txt",
+          success: function (data) {
+            $("#text2").html(data);
+          },
+        });
+      }
+
+      function loadJSON() {
+        $.getJSON("data.json", function (data) {
+          $("#text3").html(
+            "Name: " +
+              data.name +
+              "<br>" +
+              "Age: " +
+              data.age +
+              "<br>" +
+              "Course: " +
+              data.course,
+          );
+        });
+      }
+
+      function parseJSONData() {
+        var str = '{"name":"Rahul","age":20,"course":"CSE"}';
+        var data = $.parseJSON(str);
+        $("#text4").html(
+          "Name: " +
+            data.name +
+            "<br>" +
+            "Age: " +
+            data.age +
+            "<br>" +
+            "Course: " +
+            data.course,
+        );
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>AJAX Methods</h1>
+        <p>Explore different ways of handling asynchronous requests.</p>
+      </header>
+
+      <div class="box">
+        <h2><span>01</span> AJAX without jQuery</h2>
+        <p>Retrieve text data using the XMLHttpRequest object.</p>
+        <button onclick="loadText()">Load Text</button>
+        <p id="text1" class="output">Your result will appear here...</p>
+      </div>
+
+      <div class="box">
+        <h2><span>02</span> AJAX with jQuery</h2>
+        <p>Retrieve text data using the jQuery AJAX method.</p>
+        <button onclick="loadTextJQuery()">Load Text</button>
+        <p id="text2" class="output">Your result will appear here...</p>
+      </div>
+
+      <div class="box">
+        <h2><span>03</span> getJSON() Method</h2>
+        <p>Fetch and display data from an external JSON file.</p>
+        <button onclick="loadJSON()">Load JSON</button>
+        <p id="text3" class="output">Your result will appear here...</p>
+      </div>
+
+      <div class="box">
+        <h2><span>04</span> parseJSON() Method</h2>
+        <p>Convert a JSON string into a JavaScript object.</p>
+        <button onclick="parseJSONData()">Parse JSON</button>
+        <p id="text4" class="output">Your result will appear here...</p>
+      </div>
+
+      <footer>AJAX Demonstration | HTML, CSS, JavaScript & jQuery</footer>
+    </div>
+  </body>
+</html>
