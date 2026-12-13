@@ -1,0 +1,179 @@
+<!doctype html>
+<html>
+  <head>
+    <title>jQuery Program</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background-color: #f7f2f3;
+        color: #393044;
+        min-height: 100vh;
+        padding: 50px 20px;
+      }
+
+      h2 {
+        text-align: center;
+        font-size: 28px;
+        color: #79566f;
+        margin-bottom: 35px;
+      }
+
+      .container {
+        max-width: 650px;
+        margin: auto;
+        background-color: #ffffff;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(85, 60, 80, 0.09);
+      }
+
+      p {
+        margin-bottom: 15px;
+        font-size: 15px;
+        color: #665c6b;
+      }
+
+      input {
+        padding: 11px 14px;
+        border: 1px solid #ded3df;
+        border-radius: 7px;
+        width: 65%;
+        font-size: 14px;
+        outline: none;
+        background-color: #fcfafc;
+      }
+
+      input:focus {
+        border-color: #b48aab;
+      }
+
+      button {
+        padding: 11px 17px;
+        border: none;
+        border-radius: 7px;
+        background-color: #a77c9b;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background-color: #805b78;
+      }
+
+      #p {
+        background-color: #f3eaf1;
+        padding: 14px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+      }
+
+      ul {
+        background-color: #f0edf7;
+        padding: 15px 40px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        line-height: 1.9;
+        color: #625477;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #eee5ed;
+        margin: 30px 0;
+      }
+
+      #box {
+        width: 100px;
+        height: 100px;
+        background-color: #9b83b5;
+        position: relative;
+        margin-top: 25px;
+        border-radius: 12px;
+      }
+
+      #animate {
+        margin-top: 10px;
+      }
+
+      @media (max-width: 500px) {
+        .container {
+          padding: 22px;
+        }
+
+        input {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>jQuery Append and Animation</h2>
+
+    <div class="container">
+      <p id="p">Hello</p>
+
+      <input type="text" id="text" placeholder="Enter text" />
+      <button id="add">Append</button>
+
+      <hr />
+
+      <ul id="list">
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+
+      <input type="text" id="item" placeholder="Enter list item" />
+      <button id="addlist">Add List</button>
+
+      <hr />
+
+      <button id="animate">Animate</button>
+
+      <div id="box"></div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        $("#add").click(function () {
+          var x = $("#text").val();
+          $("#p").append(" " + x);
+        });
+
+        $("#addlist").click(function () {
+          var x = $("#item").val();
+          $("#list").append("<li>" + x + "</li>");
+        });
+
+        $("#animate").click(function () {
+          $("#box").animate(
+            {
+              width: "200px",
+              height: "150px",
+              left: "200px",
+            },
+            1000,
+            function () {
+              $(this).css("background-color", "red");
+            },
+          );
+        });
+      });
+    </script>
+  </body>
+</html>
